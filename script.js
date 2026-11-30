@@ -1,4 +1,4 @@
-/* Bizcom Legal — "Horizon": scroll scenes, horizon ring, menu, form. No WebGL. */
+/* Lexora Legal — "Horizon": scroll scenes, horizon ring, menu, form. No WebGL. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,7 +174,7 @@
   const tc = $$('[data-toc] a'); if (tc.length) spy(tc);
 
   /* ---------- enquiry form — validates, then emails the firm via FormSubmit ---------- */
-  const ENDPOINT = 'https://formsubmit.co/ajax/lynn@bizcomlegal.com.au';
+  const ENDPOINT = 'https://formsubmit.co/ajax/lynn@lexoralegal.com.au';
   $$('[data-form]').forEach(f => {
     const rules = {
       name: v => v.trim().length > 1 || 'Please enter your name',
@@ -209,7 +209,7 @@
         if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || res.status);
         card.classList.add('done'); f.reset();
       } catch (err) {
-        status.innerHTML = 'Sorry — the message could not be sent. Please email <a href="mailto:lynn@bizcomlegal.com.au">lynn@bizcomlegal.com.au</a> or call (03) 9108 4865.';
+        status.innerHTML = 'Sorry — the message could not be sent. Please email <a href="mailto:lynn@lexoralegal.com.au">lynn@lexoralegal.com.au</a> or call (03) 9108 4865.';
       } finally { btnS.disabled = false; btnS.innerHTML = label; }
     });
   });
